@@ -1,0 +1,10 @@
+mvn clean test 
+
+As 
+ # Run tests
+      - name: Run tests
+        run: mvn clean test
+
+
+        -name: Run Maven Build
+        run: mvn clean test
