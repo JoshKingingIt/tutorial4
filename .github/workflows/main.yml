@@ -1,10 +1,24 @@
-mvn clean test 
+name: Build with Maven
 
-As 
- # Run tests
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+
+      # Run tests
       - name: Run tests
-        run: mvn clean test
-
-
-        -name: Run Maven Build
         run: mvn clean test
